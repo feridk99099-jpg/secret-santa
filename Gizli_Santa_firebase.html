@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="az"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&amp;family=Nunito:wght@400;600;800&amp;family=Caveat:wght@700&amp;display=swap">
+<title>Gizli Santa</title>
+<style>
+:root{--card:rgba(255,255,255,.08);--text:#eaf3ff;--muted:#a9bddb;--accent:#7cc4ff;--line:rgba(255,255,255,.16);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);background:#050f26}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);font-family:Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;background:radial-gradient(circle at 85% 7%,#fffbe8 0 17px,rgba(255,251,232,.22) 18px 44px,transparent 78px),radial-gradient(760px 420px at 12% 6%,rgba(52,211,153,.2),transparent 70%),radial-gradient(900px 460px at 68% 0%,rgba(139,108,255,.3),transparent 70%),linear-gradient(180deg,#071a42 0%,#0c2b67 55%,#0a2150 100%) fixed;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 28% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 44% 24%,#cfe6ff,transparent),radial-gradient(1px 1px at 63% 14%,#fff,transparent),radial-gradient(1.5px 1.5px at 76% 30%,#fff,transparent),radial-gradient(1px 1px at 92% 22%,#cfe6ff,transparent),radial-gradient(1px 1px at 6% 40%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 46%,#fff,transparent),radial-gradient(1px 1px at 56% 38%,#cfe6ff,transparent),radial-gradient(1px 1px at 84% 50%,#fff,transparent);animation:twinkle 4s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:17vh;min-height:90px;z-index:0;pointer-events:none;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cpath fill='%231a3a78' d='M0 55 Q80 15 170 50 T400 35 V120 H0Z'/%3E%3Cpath fill='%23dcebff' d='M0 85 Q100 55 200 80 T400 68 V120 H0Z'/%3E%3C/svg%3E") center bottom/100% 100% no-repeat}
+@keyframes twinkle{from{opacity:.4}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px;position:relative;z-index:1}
+.hero{text-align:center;padding:10px 0 4px}
+.santa{font-size:3.4rem;animation:bob 3s ease-in-out infinite}
+h1{font-family:"Playfair Display",Georgia,serif;font-size:2.4rem;margin:0;text-align:center;background:linear-gradient(90deg,#d6ecff,#7cc4ff,#d6ecff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.tag{color:var(--muted);margin:4px 0 22px;text-align:center}
+.hint{color:var(--muted);font-size:.95rem;margin:0 0 12px}
+.card{background:var(--card);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:22px;padding:20px;margin-bottom:14px;box-shadow:0 12px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12)}
+section[hidden],.card[hidden]{display:none}
+input{width:100%;font:inherit;padding:14px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);margin-bottom:10px;transition:border-color .2s,box-shadow .2s}
+input:focus{outline:none;border-color:#7cc4ff;box-shadow:0 0 0 3px rgba(124,196,255,.28)}
+input::placeholder{color:#7f93b3}
+button{font:inherit;font-weight:800;border:0;border-radius:14px;padding:14px 16px;width:100%;margin-top:4px;color:#fff;cursor:pointer;background:linear-gradient(135deg,#3b8cff,#1d4ed8);box-shadow:0 6px 18px rgba(59,140,255,.4);transition:transform .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5}
+button.ghost{background:rgba(255,255,255,.06);color:var(--muted);box-shadow:none;border:1px solid var(--line);font-weight:600}
+.err{color:#ffb3bd;min-height:1.3em;margin:6px 0 0}
+.ok{color:#9be7b6}
+ul{list-style:none;margin:8px 0 0;padding:0}
+li{padding:8px 4px;border-bottom:1px solid var(--line)}
+li:last-child{border-bottom:0}
+h3{margin:0;font-size:1.05rem}
+.env{text-align:center;padding:26px 10px}
+.env .emoji{font-size:4.4rem;animation:pop .7s cubic-bezier(.2,1.6,.4,1)}
+.big{font-family:"Playfair Display",Georgia,serif;font-size:2.4rem;color:#9fd4ff;text-shadow:0 0 24px rgba(124,196,255,.6);margin:8px 0 14px;word-break:break-word;animation:rise .8s .25s both}
+.flake{position:fixed;top:-30px;color:#fff;opacity:.75;pointer-events:none;z-index:0;animation:fall linear infinite}
+.conf{z-index:9;opacity:1;animation-fill-mode:forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-4deg)}}
+@keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:scale(1) rotate(0)}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.9)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.flake,.santa{animation:none;display:none}}
+textarea{width:100%;font:inherit;font-size:.85rem;padding:12px;border-radius:14px;border:1px solid var(--line);background:rgba(0,0,0,.28);color:var(--text);margin-bottom:10px;min-height:120px;resize:vertical;word-break:break-all}
+.names{color:var(--muted);font-size:.9rem;margin:0 0 8px}
+a.btn{display:block;text-align:center;text-decoration:none;font:inherit;font-weight:800;border-radius:12px;padding:10px 12px;color:#fff;background:linear-gradient(135deg,#25d366,#128c7e)}
+.prow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.prow:last-child{border-bottom:0}
+.prow .nm{flex:1;min-width:0;word-break:break-word;font-weight:600}
+.prow a.btn{padding:10px 14px;white-space:nowrap}
+.prow button{width:auto;margin:0;padding:10px 12px}
+.prow.sent .nm{opacity:.55}
+input.code{font-weight:800;letter-spacing:.3px;text-align:center}
+body{background:radial-gradient(ellipse 90% 28% at 50% 100%,rgba(255,176,120,.32),transparent 72%),radial-gradient(ellipse 70% 40% at 50% 62%,rgba(150,90,220,.2),transparent 75%),linear-gradient(180deg,#030a24 0%,#091f5c 42%,#1c3f92 78%,#3a4fa8 100%) fixed}
+html::before{content:"";position:fixed;left:-20%;right:-20%;top:-8vh;height:72vh;z-index:0;pointer-events:none;background:radial-gradient(ellipse 38% 48% at 24% 42%,rgba(45,255,196,.4),transparent 72%),radial-gradient(ellipse 34% 54% at 54% 30%,rgba(125,100,255,.46),transparent 72%),radial-gradient(ellipse 28% 44% at 80% 46%,rgba(255,95,205,.3),transparent 72%);animation:aur 14s ease-in-out infinite alternate}
+html::after{content:"";position:fixed;top:calc(env(safe-area-inset-top,0px) + 34px);right:9%;width:58px;height:58px;border-radius:50%;z-index:0;pointer-events:none;background:radial-gradient(circle at 62% 60%,rgba(190,180,130,.35) 0 7px,transparent 8px),radial-gradient(circle at 30% 68%,rgba(190,180,130,.3) 0 4px,transparent 5px),radial-gradient(circle at 35% 35%,#fffef2,#f3ecbd 75%);box-shadow:0 0 30px 8px rgba(255,248,210,.45),0 0 110px 40px rgba(255,248,210,.16)}
+body::before{background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 70% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 52%,#cfe6ff,transparent),radial-gradient(1px 1px at 88% 66%,#fff,transparent),radial-gradient(1px 1px at 25% 88%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 30%,#fff,transparent),radial-gradient(1px 1px at 15% 62%,#cfe6ff,transparent),radial-gradient(1px 1px at 85% 90%,#fff,transparent),radial-gradient(1.5px 1.5px at 35% 12%,#fff,transparent),radial-gradient(1px 1px at 95% 40%,#cfe6ff,transparent);background-size:260px 260px,260px 260px,260px 260px,260px 260px,260px 260px,190px 190px,190px 190px,190px 190px,190px 190px,190px 190px;-webkit-mask-image:linear-gradient(#000 38%,transparent 82%);mask-image:linear-gradient(#000 38%,transparent 82%)}
+body::after{height:26vh;min-height:150px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 160' preserveAspectRatio='none'%3E%3Cpath fill='%2317316f' d='M0 92 L50 52 L90 82 L140 36 L190 80 L240 56 L300 86 L350 50 L400 92 V160 H0Z'/%3E%3Cpath fill='%23eaf3ff' d='M140 36 L126 54 L135 50 L142 58 L150 49 L157 54Z'/%3E%3Cpath fill='%23eaf3ff' d='M350 50 L338 65 L346 62 L352 68 L358 61 L364 65Z'/%3E%3Cpath fill='%23244b98' d='M0 112 Q100 82 200 106 T400 112 V160 H0Z'/%3E%3Cpath fill='%230e2358' d='M34 60 L23 84 L28 84 L17 106 L32 106 L32 114 L36 114 L36 106 L51 106 L40 84 L45 84Z'/%3E%3Cpath fill='%230e2358' d='M64 77 L56 95 L60 95 L51 112 L62 112 L62 118 L66 118 L66 112 L77 112 L68 95 L72 95Z'/%3E%3Cpath fill='%230e2358' d='M100 86 L93 100 L96 100 L90 113 L99 113 L99 118 L101 118 L101 113 L110 113 L104 100 L107 100Z'/%3E%3Cpath fill='%230e2358' d='M300 79 L293 95 L296 95 L289 109 L299 109 L299 114 L301 114 L301 109 L311 109 L304 95 L307 95Z'/%3E%3Cpath fill='%230e2358' d='M330 60 L319 84 L324 84 L313 106 L328 106 L328 114 L332 114 L332 106 L347 106 L336 84 L341 84Z'/%3E%3Cpath fill='%230e2358' d='M362 75 L353 94 L357 94 L348 112 L360 112 L360 118 L364 118 L364 112 L376 112 L367 94 L371 94Z'/%3E%3Cpath fill='%230e2358' d='M388 88 L382 101 L385 101 L379 113 L387 113 L387 118 L389 118 L389 113 L397 113 L391 101 L394 101Z'/%3E%3Cpath fill='%23d4e6ff' d='M0 138 Q90 120 200 134 T400 138 V160 H0Z'/%3E%3Cpath fill='%23f4f9ff' d='M0 148 Q100 136 200 146 T400 148 V160 H0Z'/%3E%3C/svg%3E") repeat-x left bottom/auto 100%}
+@keyframes aur{from{transform:translateX(-4%) skewX(-6deg);opacity:.7}to{transform:translateX(5%) skewX(5deg);opacity:1}}
+@media (prefers-reduced-motion:reduce){html::before{animation:none}}
+.env{padding:22px 4px 26px}
+.stage{position:relative;isolation:isolate;width:280px;height:268px;max-width:100%;margin:36px auto 10px}
+.stage svg{position:absolute;left:0;top:0;width:280px;height:268px;overflow:visible}
+.stage .hb{z-index:1}.stage .hf{z-index:3}
+.slot{position:absolute;left:0;top:-160px;width:100%;height:259px;overflow:hidden;z-index:2;pointer-events:none}
+.paper{position:absolute;bottom:0;left:60px;width:160px;height:140px;transform:translateY(140px);background:#fffaf0 repeating-linear-gradient(180deg,transparent 0 27px,rgba(70,110,190,.18) 27px 28px);border-radius:3px;box-shadow:0 4px 14px rgba(0,0,0,.35);display:flex;align-items:center;justify-content:center;padding:10px 12px 34px;text-align:center}
+.paper span{font-family:Caveat,"Segoe Script","Bradley Hand",cursive;font-weight:700;color:#1b2a5c;line-height:1.05;word-break:break-word}
+.stage.go{animation:wob .7s ease-in-out}
+.stage.go .paper{animation:out 1.3s .5s cubic-bezier(.2,.8,.3,1) forwards}
+.stage.static .paper{transform:translateY(22px);animation:none}
+@keyframes out{0%{transform:translateY(140px)}70%{transform:translateY(12px)}100%{transform:translateY(22px)}}
+@keyframes wob{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}60%{transform:rotate(4deg)}}
+</style>
+</head>
+<body>
+<main>
+  <div class="hero"><div class="santa">🎅</div><h1>Gizli Santa</h1></div>
+  <p class="tag">Sirli hədiyyə mübadiləsi ✨</p>
+
+  <section id="joinS" hidden="">
+    <div class="card">
+      <p class="hint">Adını və özünə parol yaz, "Qatıl" düyməsinə bas. Parolunu yadda saxla, çəkilişdən sonra lazım olacaq.</p>
+      <input id="n1" placeholder="Ad" autocomplete="off" maxlength="30">
+      <input id="p1" placeholder="Parol" autocomplete="off" maxlength="40">
+      <button id="joinBtn">✅ Qatıl</button>
+      <div class="err" id="e1"></div>
+      <p class="hint" id="okMsg" hidden>✓ Qeydiyyatdan keçdin! Çəkilişdən sonra eyni linkdən ad və parolunla zərfini aç.</p>
+      <div id="codeWrap" hidden="">
+        <p class="hint">Avtomatik qeydiyyat alınmadı. Bu kodu adminə göndər. Parolunu yadda saxla.</p>
+        <input id="code" class="code" readonly="">
+        <button id="copyBtn">📋 Kopyala</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="adminS" hidden="">
+    <div class="card">
+      <p class="hint">Admin paneli. Qatılanlar avtomatik burada görünür. Gəlməyən olsa, onun kodunu yapışdır və "Əlavə et" bas. Bir neçə kodu bir-birinin altına yapışdırmaq da olar. Özünün kodunu da əlavə et.</p>
+      <textarea id="paste" placeholder="Aysel:Xk3QmPz..." style="min-height:80px"></textarea>
+      <button id="addBtn">➕ Əlavə et</button>
+      <div class="err" id="e4"></div>
+      <h3 id="cnt" style="margin-top:14px"></h3>
+      <div id="list"></div>
+      <button id="drawBtn" disabled="">🎲 Çəkilişi et və zərfləri bağla</button>
+      <div class="err" id="e3"></div>
+    </div>
+  </section>
+
+  <section id="openS">
+    <div class="card">
+      <p class="hint">Çəkiliş olub! Ad və parolunu yaz, zərfdən çıxan adı gör.</p>
+      <input id="n2" placeholder="Ad" autocomplete="off">
+      <input id="p2" placeholder="Parol" type="password" autocomplete="off">
+      <button id="openBtn">✉️ Zərfi aç</button>
+      <div class="err" id="e2"></div>
+    </div>
+  </section>
+
+  <section id="resetS" hidden="">
+    <div class="card">
+      <p class="hint">Admin: çəkilişi sıfırlayıb yenidən başlamaq olar. Bütün şifrələnmiş nəticələr silinəcək.</p>
+      <button class="ghost" id="resetBtn">♻️ Çəkilişi sıfırla</button>
+      <div class="err" id="e5"></div>
+    </div>
+  </section>
+
+  <section id="resS" hidden="">
+    <div class="card env">
+      <div class="hint">Santanın papağından çıxan ad:</div>
+      <div class="stage" id="stage">
+        <svg class="hb" viewBox="0 0 240 230" aria-hidden="true"><ellipse cx="120" cy="70" rx="95" ry="22" fill="#f4f7ff"></ellipse><ellipse cx="120" cy="70" rx="80" ry="15" fill="#3a0a14"></ellipse></svg>
+        <div class="slot"><div class="paper"><span id="target" style="font-size: 2.4rem;"></span></div></div>
+        <svg class="hf" viewBox="0 0 240 230" aria-hidden="true"><path d="M40 70A80 15 0 0 0 200 70L120 200Z" fill="#d62839"></path><path d="M120 85L200 70L120 200Z" fill="#8f1624" opacity=".45"></path><path d="M25 70A95 22 0 0 0 215 70L200 70A80 15 0 0 1 40 70Z" fill="#f4f7ff"></path><circle cx="120" cy="207" r="17" fill="#f4f7ff"></circle></svg>
+      </div>
+      <button class="ghost" id="hideBtn">Gizlət</button>
+    </div>
+  </section>
+  <section id="adminLoginS" style="text-align:center"><button class="ghost" id="adminLoginBtn" style="width:auto;padding:8px 14px;font-size:.85rem">🔑 Admin</button><div class="err" id="e6"></div></section>
+</main>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import {getAuth,signInAnonymously,onAuthStateChanged,GoogleAuthProvider,signInWithPopup,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import {getFirestore,doc,setDoc,deleteDoc,collection,getDocs,onSnapshot,writeBatch,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+/* ================== BURANI DOLDUR ================== */
+const firebaseConfig={
+  apiKey:"AIzaSyDb48nIeayM5CCdt2zhbXCCkCOqOqW-3Mc",
+  authDomain:"secret-santa-5cb88.firebaseapp.com",
+  projectId:"secret-santa-5cb88",
+  storageBucket:"secret-santa-5cb88.firebasestorage.app",
+  messagingSenderId:"784896821201",
+  appId:"1:784896821201:web:0d46af16327c3c4a3e82f0"
+};
+const ADMIN_EMAIL="feridk99099@gmail.com";   // firestore.rules faylındakı ilə eyni olmalıdır
+/* =================================================== */
+
+const enc=new TextEncoder(),dec=new TextDecoder();
+const $=i=>document.getElementById(i);
+function norm(s){return s.normalize('NFC').trim().replace(/\s+/g,' ').replace(/[İIı]/g,'i').toLowerCase()}
+function b64(b){return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+function unb64(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+function b64u(b){return b64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unb64u(s){s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return unb64(s)}
+function rand(n){return crypto.getRandomValues(new Uint8Array(n))}
+function hex(b){return Array.prototype.map.call(new Uint8Array(b),x=>('0'+x.toString(16)).slice(-2)).join('')}
+async function idOf(n){return hex(await crypto.subtle.digest('SHA-256',enc.encode(norm(n)))).slice(0,20)}
+async function bitsOf(name,pw){
+  const m=await crypto.subtle.importKey('raw',enc.encode(pw.trim()),'PBKDF2',false,['deriveBits']);
+  return crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('santa:'+norm(name)),iterations:150000,hash:'SHA-256'},m,128);
+}
+function aesOf(raw,use){return crypto.subtle.importKey('raw',raw,'AES-GCM',false,[use])}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));const t=a[i];a[i]=a[j];a[j]=t}return a}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function snow(){for(let i=0;i<28;i++){const f=el('div','flake','❄');f.style.left=Math.random()*100+'vw';f.style.fontSize=(8+Math.random()*14)+'px';f.style.animationDuration=(8+Math.random()*10)+'s';f.style.animationDelay=(-Math.random()*12)+'s';document.body.appendChild(f)}}
+function confetti(){const E=['🎉','✨','🎁','⭐','🎄','❄️'];for(let i=0;i<36;i++){const f=el('div','flake conf',E[i%E.length]);f.style.left=Math.random()*100+'vw';f.style.fontSize=(14+Math.random()*16)+'px';f.style.animationDuration=(2.5+Math.random()*2.5)+'s';f.style.animationIterationCount='1';f.style.animationDelay=(Math.random()*.8)+'s';document.body.appendChild(f);setTimeout(()=>f.remove(),6500)}}
+snow();
+
+/* ---- Firebase ---- */
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const LS='santa_qisa';
+let data=null,drawn=false,cur='',isAdmin=false,manual=[],remote=[],unsubPl=null,anonTried=false;
+function ls(f){try{return f()}catch(e){return null}}
+function mode(m){cur=m;$('joinS').hidden=m!=='join';$('openS').hidden=m!=='open';$('resS').hidden=m!=='res'}
+mode('');
+manual=(ls(()=>JSON.parse(localStorage.getItem(LS)))||[]).filter(p=>p&&p.n&&p.k);
+
+function getPeople(){
+  const m=new Map();
+  manual.forEach(p=>m.set(norm(p.n),p));
+  remote.forEach(p=>m.set(norm(p.n),p));
+  return [...m.values()].sort((a,b)=>a.n.localeCompare(b.n,'az'));
+}
+
+/* ---- Giriş (hamı anonim, admin Google ilə) ---- */
+onAuthStateChanged(auth,u=>{
+  if(!u&&!anonTried){anonTried=true;signInAnonymously(auth).catch(()=>{})}
+  isAdmin=!!(u&&!u.isAnonymous&&u.email&&u.email.toLowerCase()===ADMIN_EMAIL.toLowerCase());
+  if(isAdmin)startPlayers();else stopPlayers();
+  updateAdminUI();
+});
+
+/* ---- Çəkiliş nəticəsi (hamı oxuya bilər, şifrəlidir) ---- */
+onSnapshot(doc(db,'draw','result'),s=>{
+  data=s.exists()?(s.data().entries||null):null;
+  drawn=!!(data&&data.length);
+  if(cur!=='res')mode(drawn?'open':'join');
+  updateAdminUI();
+},()=>{if(!cur)mode('join')});
+
+function startPlayers(){
+  if(unsubPl)return;
+  unsubPl=onSnapshot(collection(db,'players'),sn=>{
+    remote=[];
+    sn.forEach(d=>{const v=d.data();if(v&&v.n&&/^[A-Za-z0-9_-]{22}$/.test(String(v.k)))remote.push({n:String(v.n),k:v.k,u:d.id})});
+    renderList();
+  },()=>{});
+}
+function stopPlayers(){if(unsubPl){unsubPl();unsubPl=null}remote=[]}
+
+function updateAdminUI(){
+  $('adminS').hidden=!(isAdmin&&!drawn);
+  $('resetS').hidden=!(isAdmin&&drawn);
+  $('adminLoginS').hidden=isAdmin;
+  if(isAdmin)renderList();
+}
+
+$('adminLoginBtn').onclick=async()=>{
+  const e=$('e6');e.textContent='';
+  try{
+    const r=await signInWithPopup(auth,new GoogleAuthProvider());
+    if(!r.user.email||r.user.email.toLowerCase()!==ADMIN_EMAIL.toLowerCase()){
+      e.textContent='Bu hesab admin deyil.';anonTried=false;await signOut(auth);
+    }
+  }catch(x){e.textContent='Giriş alınmadı. Linki Chrome və ya Safari-də aç.'}
+};
+
+/* ---- Qatılan ---- */
+$('joinBtn').onclick=async()=>{
+  const e=$('e1'),name=$('n1').value.trim().replace(/\s+/g,' ').replace(/:/g,' '),pw=$('p1').value.trim();
+  e.textContent='';
+  if(!name){e.textContent='Adını yaz.';return}
+  if(pw.length<6){e.textContent='Parol ən azı 6 simvol olmalıdır.';return}
+  if(!(window.crypto&&crypto.subtle)){e.textContent='Bu brauzer şifrələməni dəstəkləmir. Linki Chrome və ya Safari-də aç (WhatsApp/Instagram daxili brauzerində yox).';return}
+  const b=$('joinBtn');b.disabled=true;
+  try{
+    const k=b64u(await bitsOf(name,pw));let saved=false;
+    try{
+      if(!auth.currentUser)await signInAnonymously(auth);
+      await setDoc(doc(db,'players',auth.currentUser.uid),{n:name,k});
+      saved=true;
+    }catch(z){}
+    if(saved){$('okMsg').hidden=false;$('codeWrap').hidden=true}
+    else{$('okMsg').hidden=true;$('code').value=name+':'+k;$('codeWrap').hidden=false}
+  }catch(x){e.textContent='Alınmadı: '+(x&&x.name?x.name+(x.message?' - '+x.message:''):'naməlum xəta')+'. Linki Chrome və ya Safari-də aç.'}
+  b.disabled=false;
+};
+$('copyBtn').onclick=async()=>{
+  const t=$('code'),b=$('copyBtn');
+  try{await navigator.clipboard.writeText(t.value);b.textContent='✓ Kopyalandı'}
+  catch(x){t.focus();t.select();try{document.execCommand('copy');b.textContent='✓ Kopyalandı'}catch(y){b.textContent='Kodu uzun basıb kopyala'}}
+};
+
+/* ---- Admin ---- */
+function saveList(){ls(()=>localStorage.setItem(LS,JSON.stringify(manual)))}
+function renderList(){
+  const box=$('list'),ppl=getPeople();box.innerHTML='';
+  ppl.forEach(p=>{
+    const row=el('div','prow');row.appendChild(el('div','nm',p.n));
+    const x=el('button','ghost','✕');
+    x.onclick=async()=>{
+      if(p.u){try{await deleteDoc(doc(db,'players',p.u))}catch(z){}}
+      manual=manual.filter(m=>norm(m.n)!==norm(p.n));saveList();renderList();
+    };
+    row.appendChild(x);box.appendChild(row);
+  });
+  $('cnt').textContent='Qatılanlar: '+ppl.length;
+  $('drawBtn').disabled=ppl.length<3;
+}
+$('addBtn').onclick=()=>{
+  const e=$('e4');let added=0,bad=0;e.textContent='';
+  $('paste').value.split(/[\n\r]+/).forEach(line=>{
+    line=line.trim();if(!line)return;
+    const k=line.lastIndexOf(':'),n=k>0?line.slice(0,k).trim():'',c=k>0?line.slice(k+1).trim():'';
+    if(!n||!/^[A-Za-z0-9_-]{22}$/.test(c)){bad++;return}
+    manual=manual.filter(p=>norm(p.n)!==norm(n));
+    manual.push({n,k:c});added++;
+  });
+  if(added)$('paste').value='';
+  if(bad)e.textContent=bad+' kod oxunmadı. Kod "Ad:XXXX" formatında olmalıdır.';
+  saveList();renderList();
+};
+
+async function clearPlayers(){
+  const q=await getDocs(collection(db,'players'));
+  const b=writeBatch(db);q.forEach(d=>b.delete(d.ref));
+  await b.commit();
+}
+
+$('drawBtn').onclick=async()=>{
+  const e=$('e3'),b=$('drawBtn'),ppl=getPeople();e.textContent='';
+  if(ppl.length<3){e.textContent='Ən azı 3 nəfər lazımdır.';return}
+  b.disabled=true;b.textContent='Zərflər bağlanır...';
+  try{
+    const order=shuffle(ppl),entries=[];
+    for(let i=0;i<order.length;i++){
+      const key=await aesOf(unb64u(order[i].k),'encrypt'),iv=rand(12);
+      const ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(order[(i+1)%order.length].n));
+      entries.push({i:await idOf(order[i].n),v:b64(iv),c:b64(ct)});
+    }
+    await setDoc(doc(db,'draw','result'),{entries,at:serverTimestamp()});
+    try{await clearPlayers()}catch(z){}
+    manual=[];saveList();
+  }catch(x){
+    e.textContent='Alınmadı: '+(x&&x.message?x.message:x);
+  }
+  b.textContent='🎲 Çəkilişi et və zərfləri bağla';renderList();
+};
+
+/* ---- Papaqdan çıxan kağız ---- */
+let typer=null,waiter=null;
+function stopAnim(){clearInterval(typer);clearTimeout(waiter)}
+function reveal(name){
+  const st=$('stage'),t=$('target'),ch=Array.from(name);
+  stopAnim();t.textContent='';
+  t.style.fontSize=ch.length>16?'1.45rem':ch.length>10?'1.9rem':'2.4rem';
+  st.className='stage';void st.offsetWidth;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches){st.className='stage static';t.textContent=name;confetti();return}
+  st.className='stage go';
+  waiter=setTimeout(()=>{
+    let i=0;
+    typer=setInterval(()=>{
+      i++;t.textContent=ch.slice(0,i).join('');
+      if(i>=ch.length){clearInterval(typer);confetti()}
+    },110);
+  },1500);
+}
+
+/* ---- Zərfi aç ---- */
+$('openBtn').onclick=async()=>{
+  const e=$('e2'),name=$('n2').value.trim().replace(/:/g,' '),pw=$('p2').value.trim();
+  e.textContent='';
+  if(!name||!pw){e.textContent='Ad və parol lazımdır.';return}
+  if(!(window.crypto&&crypto.subtle)){e.textContent='Bu brauzer şifrələməni dəstəkləmir. Linki Chrome və ya Safari-də aç.';return}
+  const b=$('openBtn');b.disabled=true;
+  try{
+    const id=await idOf(name);
+    const en=(data||[]).filter(x=>x.i===id)[0];
+    if(!en){e.textContent='Bu ad siyahıda tapılmadı.';b.disabled=false;return}
+    let pt;
+    try{
+      const key=await aesOf(await bitsOf(name,pw),'decrypt');
+      pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:unb64(en.v)},key,unb64(en.c));
+    }catch(x){e.textContent='Parol səhvdir.';b.disabled=false;return}
+    mode('res');reveal(dec.decode(pt));
+  }catch(x){e.textContent='Alınmadı, yenidən cəhd et.'}
+  b.disabled=false;
+};
+$('hideBtn').onclick=()=>{stopAnim();$('stage').className='stage';$('target').textContent='';$('n2').value='';$('p2').value='';mode(drawn?'open':'join')};
+
+/* ---- Sıfırla ---- */
+let armed=false;
+$('resetBtn').onclick=async()=>{
+  const b=$('resetBtn'),e=$('e5');e.textContent='';
+  if(!armed){armed=true;b.textContent='⚠️ Əminsən? Təsdiq üçün bir də bas';setTimeout(()=>{armed=false;b.textContent='♻️ Çəkilişi sıfırla'},5000);return}
+  b.disabled=true;b.textContent='Sıfırlanır...';
+  try{
+    manual=[];saveList();
+    try{await clearPlayers()}catch(z){}
+    await deleteDoc(doc(db,'draw','result'));
+    b.textContent='♻️ Çəkilişi sıfırla';
+  }catch(x){
+    e.textContent='Alınmadı: '+(x&&x.message?x.message:x);
+    b.textContent='♻️ Çəkilişi sıfırla';
+  }
+  armed=false;b.disabled=false;
+};
+</script>
+
+</body></html>
